@@ -52,3 +52,16 @@ test('rank orders by amount then merged', () => {
   assert.equal(out[1].mergedPrs60d, 5);
   assert.equal(out[2].amount, 50);
 });
+
+test('renderHTML contains passing and rejected rows', () => {
+  const { renderHTML } = require('../src/report');
+  const html = renderHTML([
+    { title: 'real', url: 'u1', body: 'Bounty $150 via algora.io', state: 'open',
+      assignee: null, competingPRs: 0, pushedAtDaysAgo: 2, mergedPrs60d: 40 },
+    { title: 'fake', url: 'u2', body: '$75 opire', state: 'open',
+      assignee: null, competingPRs: 0, pushedAtDaysAgo: 1, mergedPrs60d: 0 },
+  ]);
+  assert.match(html, /badge-pass/);
+  assert.match(html, /fake board/);
+  assert.match(html, /\$150/);
+});

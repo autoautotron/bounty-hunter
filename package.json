@@ -4,7 +4,13 @@
   "description": "Screen GitHub/Algora bounties for real payouts before you invest time",
   "type": "commonjs",
   "main": "src/analyze.js",
-  "bin": { "bounty-hunter": "src/cli.js" },
-  "scripts": { "test": "node --test" },
+  "bin": {
+    "bounty-hunter": "src/cli.js",
+    "bounty-dashboard": "src/report-cli.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "report": "node src/report-cli.js"
+  },
   "license": "MIT"
 }

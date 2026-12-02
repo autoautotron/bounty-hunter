@@ -63,3 +63,15 @@ node --test    # 6/6 pass
 ## License
 
 MIT
+
+## Dashboard
+
+Render a shareable HTML report of your candidates:
+
+```bash
+node src/report-cli.js candidates.example.json dashboard.html
+```
+
+Produces a self-contained page: passing bounties ranked by amount, total potential
+dollars, and every rejected issue with its exact failing reason. No dependencies,
+no network.
