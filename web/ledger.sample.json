@@ -1,0 +1,48 @@
+{
+  "items": [
+    {
+      "id": "acme/app#42",
+      "repo": "acme/app",
+      "issue": "42",
+      "amount": 150,
+      "title": "CSV export",
+      "url": "",
+      "platform": "algora",
+      "state": "open",
+      "assignee": null,
+      "competingPRs": 0,
+      "pushedAtDaysAgo": 2,
+      "mergedPrs60d": 30,
+      "status": "claimed",
+      "pr": null,
+      "paidUsd": 0,
+      "addedAt": "2026-12-02T23:30:49.310Z",
+      "verdict": "PASS",
+      "reasons": [],
+      "claimedAt": "2026-12-02T23:30:49.447Z"
+    },
+    {
+      "id": "fake/board#9",
+      "repo": "fake/board",
+      "issue": "9",
+      "amount": 500,
+      "title": "refactor",
+      "url": "",
+      "platform": "",
+      "state": "open",
+      "assignee": null,
+      "competingPRs": 0,
+      "pushedAtDaysAgo": 1,
+      "mergedPrs60d": 0,
+      "status": "pending",
+      "pr": null,
+      "paidUsd": 0,
+      "addedAt": "2026-12-02T23:30:49.372Z",
+      "verdict": "REJECT",
+      "reasons": [
+        "no known platform",
+        "fake board (0 merged/60d)"
+      ]
+    }
+  ]
+}

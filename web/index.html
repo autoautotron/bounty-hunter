@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>bounty-hunter · dashboard</title>
+<style>
+  :root{--bg:#0d1117;--fg:#c9d1d9;--muted:#8b949e;--pass:#3fb950;--rej:#f85149;--line:#30363d;--card:#161b22}
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg);padding:24px}
+  h1{font-size:20px;margin:0 0 4px}
+  .sub{color:var(--muted);margin-bottom:20px}
+  .stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;min-width:120px}
+  .stat b{display:block;font-size:22px}
+  .stat span{color:var(--muted);font-size:12px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase}
+  tr:last-child td{border-bottom:none}
+  .pass{color:var(--pass)}.rej{color:var(--rej)}
+  .pill{font-size:11px;padding:2px 8px;border-radius:999px;background:#21262d;color:var(--muted)}
+  #drop{border:2px dashed var(--line);border-radius:8px;padding:24px;text-align:center;color:var(--muted);margin-bottom:20px;cursor:pointer}
+  #drop.hover{border-color:var(--pass);color:var(--fg)}
+</style>
+</head>
+<body>
+<h1>bounty-hunter dashboard</h1>
+<div class="sub">Drop a <code>ledger.json</code> (from <code>bounty-ledger</code>) to render the pipeline.</div>
+<div id="drop">Drop ledger.json here, or <label style="color:var(--pass);cursor:pointer">choose file<input id="file" type="file" accept=".json" hidden></label></div>
+<div class="stats" id="stats"></div>
+<table><thead><tr><th>Verdict</th><th>Amount</th><th>Status</th><th>ID</th><th>Title</th><th>Reasons</th></tr></thead><tbody id="rows"></tbody></table>
+<script>
+function render(items){
+  const paid=items.filter(x=>x.status==='paid').reduce((a,x)=>a+(x.paidUsd||0),0);
+  const pass=items.filter(x=>x.verdict==='PASS').length;
+  const prs=items.filter(x=>x.pr).length;
+  document.getElementById('stats').innerHTML=[
+    ['Total',items.length],['PASS',pass],['PRs open',prs],['Paid','$'+paid.toFixed(2)]
+  ].map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
+  document.getElementById('rows').innerHTML=items.map(x=>{
+    const cls=x.verdict==='PASS'?'pass':'rej';
+    return `<tr><td class="${cls}">${x.verdict||''}</td><td>$${x.amount||0}</td>
+      <td><span class="pill">${x.status||''}</span></td><td><code>${x.id||''}</code></td>
+      <td>${x.title||''}</td><td style="color:var(--muted);font-size:12px">${(x.reasons||[]).join('; ')}</td></tr>`;
+  }).join('');
+}
+function load(text){
+  try{const d=JSON.parse(text);render(Array.isArray(d)?d:(d.items||[]));}
+  catch(e){alert('Invalid JSON: '+e.message);}
+}
+const drop=document.getElementById('drop');
+['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('hover')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('hover')}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)f.text().then(load)});
+document.getElementById('file').addEventListener('change',e=>{const f=e.target.files[0];if(f)f.text().then(load)});
+</script>
+</body>
+</html>
