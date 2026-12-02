@@ -1,0 +1,51 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<title>Bounty Dashboard</title><style>
+body{font:14px system-ui,sans-serif;margin:2rem;color:#111;background:#fafafa}
+h1{margin:0 0 .25rem}.sub{color:#666;margin-bottom:1.5rem}
+table{border-collapse:collapse;width:100%;background:#fff;box-shadow:0 1px 3px #0001}
+th,td{padding:.5rem .7rem;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+th{background:#f4f4f4;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:#555}
+tr.no td{color:#999}.badge-pass{color:#0a7d33;font-weight:600}
+.badge-no{color:#b91c1c;font-size:12px}
+.summary{display:flex;gap:2rem;margin-bottom:1rem}
+.summary div{background:#fff;padding:.75rem 1rem;border-radius:8px;box-shadow:0 1px 3px #0001}
+.summary b{font-size:20px;display:block}
+</style></head><body>
+<h1>Bounty Dashboard</h1>
+<div class=sub>Verified against the 5-part paid-bounty rule — verify merges, not promises.</div>
+<div class=summary>
+ <div><b>2</b>passing</div>
+ <div><b>$225</b>potential</div>
+ <div><b>5</b>rejected</div>
+</div>
+<table><thead><tr><th>Amount</th><th>Platform</th><th>Issue</th><th>Verdict</th><th></th></tr></thead>
+<tbody><tr class="ok">
+    <td>$150</td><td>algora</td>
+    <td>Add CSV export to reports API</td>
+    <td><span class=badge-pass>PASS</span></td>
+    <td><a href="https://github.com/acme/app/issues/101" target=_blank rel=noopener>open</a></td></tr><tr class="ok">
+    <td>$75</td><td>opire</td>
+    <td>Fix memory leak in websocket handler</td>
+    <td><span class=badge-pass>PASS</span></td>
+    <td><a href="https://github.com/acme/app/issues/102" target=_blank rel=noopener>open</a></td></tr><tr class="no">
+    <td>$0</td><td>algora</td>
+    <td>Too small payout</td>
+    <td><span class=badge-no>amount&lt;$25 (0)</span></td>
+    <td><a href="https://github.com/acme/app/issues/103" target=_blank rel=noopener>open</a></td></tr><tr class="no">
+    <td>$500</td><td>gitcoin</td>
+    <td>Fake board huge payout</td>
+    <td><span class=badge-no>fake board (0 merged/60d)</span></td>
+    <td><a href="https://github.com/fake/board/issues/9" target=_blank rel=noopener>open</a></td></tr><tr class="no">
+    <td>$120</td><td>issuehunt</td>
+    <td>Already assigned</td>
+    <td><span class=badge-no>assigned</span></td>
+    <td><a href="https://github.com/acme/app/issues/104" target=_blank rel=noopener>open</a></td></tr><tr class="no">
+    <td>$200</td><td>algora</td>
+    <td>Competing PR open</td>
+    <td><span class=badge-no>1 competing PR(s)</span></td>
+    <td><a href="https://github.com/acme/app/issues/105" target=_blank rel=noopener>open</a></td></tr><tr class="no">
+    <td>$100</td><td>opire</td>
+    <td>Stale repo</td>
+    <td><span class=badge-no>repo stale (200d), fake board (3 merged/60d)</span></td>
+    <td><a href="https://github.com/old/repo/issues/7" target=_blank rel=noopener>open</a></td></tr></tbody></table>
+</body></html>
