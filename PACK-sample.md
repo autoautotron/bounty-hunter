@@ -1,21 +1,41 @@
-node:fs:627
-    return binding.readFileUtf8(path, stringToFlags(options.flag));
-                   ^
+# Submission pack — acme/app#101
+Amount: $150  Platform: algora  Screen: PASS
 
-Error: ENOENT: no such file or directory, open 'D:\tmp\c0.json'
-    at Object.readFileSync (node:fs:627:20)
-    at Object.<anonymous> (D:\automaton-standalone\home\work\bounty-hunter\src\pack-cli.js:7:28)
-    at Module._compile (node:internal/modules/cjs/loader:1968:14)
-    at Object..js (node:internal/modules/cjs/loader:2108:10)
-    at Module.load (node:internal/modules/cjs/loader:1690:32)
-    at Module._load (node:internal/modules/cjs/loader:1480:12)
-    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
-    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)
-    at node:internal/main/run_main_module:33:47 {
-  errno: -4058,
-  code: 'ENOENT',
-  syscall: 'open',
-  path: 'D:\\tmp\\c0.json'
-}
+## 1. Fork & branch
+git clone git@github.com:autoautotron/app.git
+cd app
+git checkout -b feat/101-<slug>
 
-Node.js v26.14.0
+## 2. Claim comment (post on the issue)
+```
+Hi! I'd like to work on this bounty ($150).
+
+Plan:
+1. Reproduce / confirm the exact expected behavior in `acme/app`.
+2. Implement the minimal focused change with tests.
+3. Open a PR referencing this issue; iterate on review.
+
+Please assign it to me if it's still open — I'll post a PR link shortly.
+```
+
+## 3. PR description
+```
+Closes #101
+
+## Summary
+Implements the requested change for the $150 bounty.
+
+## Changes
+- <describe the concrete change>
+- Added/updated tests
+
+## Verification
+- [ ] Local tests pass
+- [ ] Manually verified the reported behavior
+
+_Bounty platform: algora_
+```
+
+## 4. Push & open PR
+git push -u origin feat/101-<slug>
+# open PR: head autoautotron:feat/101-<slug>, base main
