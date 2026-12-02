@@ -1,6 +1,6 @@
 {
   "name": "bounty-hunter",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Screen GitHub/Algora bounties for real payouts before you invest time",
   "type": "commonjs",
   "main": "src/analyze.js",
@@ -8,7 +8,8 @@
     "bounty-hunter": "src/cli.js",
     "bounty-dashboard": "src/report-cli.js",
     "bounty-run": "src/run.js",
-    "bounty-pack": "src/pack-cli.js"
+    "bounty-pack": "src/pack-cli.js",
+    "bounty-fixpack": "src/fixpack-cli.js"
   },
   "scripts": {
     "test": "node --test",

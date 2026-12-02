@@ -101,3 +101,23 @@ test('buildPack produces claim, prBody, plan and flags rejection', () => {
     assignee: null, competingPRs: 0, pushedAtDaysAgo: 1, mergedPrs60d: 20 });
   assert.equal(bad.pass, false);
 });
+
+test('buildFixBundle writes 4 artifacts and refuses absent find-text', () => {
+  const fs = require('fs');
+  const os = require('os');
+  const path = require('path');
+  const { buildFixBundle } = require('../src/fixpack');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fx-'));
+  const f = path.join(dir, 'a.js');
+  fs.writeFileSync(f, 'const x = 1 - 2;\n');
+  const out = path.join(dir, 'bundle');
+  const r = buildFixBundle({ repo: 'o/r', issue: '7', amount: '80',
+    title: 'Fix: math', file: f, find: '1 - 2', replace: '1 + 2', out });
+  for (const n of ['patch.diff', 'PR.md', 'CLAIM.md', 'VERIFY.sh']) {
+    assert.ok(fs.existsSync(path.join(out, n)), n + ' missing');
+  }
+  assert.match(fs.readFileSync(path.join(out, 'PR.md'), 'utf8'), /Closes #7/);
+  assert.match(fs.readFileSync(path.join(out, 'patch.diff'), 'utf8'), /1 \+ 2/);
+  assert.throws(() => buildFixBundle({ repo: 'o/r', issue: '7', file: f,
+    find: 'NOT PRESENT', replace: 'x', out: path.join(dir, 'b2') }), /refusing to fabricate/);
+});
