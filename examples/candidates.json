@@ -1,0 +1,5 @@
+[
+  {"title":"Add CSV export to reports API","url":"https://github.com/acme/app/issues/42","body":"Bounty $150 via algora.io","state":"open","assignee":null,"competingPRs":0,"pushedAtDaysAgo":2,"mergedPrs60d":30},
+  {"title":"Fix memory leak in websocket handler","url":"https://github.com/acme/app/issues/57","body":"$75 opire.dev bounty","state":"open","assignee":null,"competingPRs":0,"pushedAtDaysAgo":5,"mergedPrs60d":12},
+  {"title":"Huge refactor","url":"https://github.com/fake/board/issues/9","body":"$500 bounty","state":"open","assignee":null,"competingPRs":0,"pushedAtDaysAgo":1,"mergedPrs60d":0}
+]
