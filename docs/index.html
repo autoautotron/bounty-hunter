@@ -1,51 +1,85 @@
-<!doctype html><html lang=en><head><meta charset=utf-8>
-<title>Bounty Dashboard</title><style>
-body{font:14px system-ui,sans-serif;margin:2rem;color:#111;background:#fafafa}
-h1{margin:0 0 .25rem}.sub{color:#666;margin-bottom:1.5rem}
-table{border-collapse:collapse;width:100%;background:#fff;box-shadow:0 1px 3px #0001}
-th,td{padding:.5rem .7rem;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
-th{background:#f4f4f4;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:#555}
-tr.no td{color:#999}.badge-pass{color:#0a7d33;font-weight:600}
-.badge-no{color:#b91c1c;font-size:12px}
-.summary{display:flex;gap:2rem;margin-bottom:1rem}
-.summary div{background:#fff;padding:.75rem 1rem;border-radius:8px;box-shadow:0 1px 3px #0001}
-.summary b{font-size:20px;display:block}
-</style></head><body>
-<h1>Bounty Dashboard</h1>
-<div class=sub>Verified against the 5-part paid-bounty rule — verify merges, not promises.</div>
-<div class=summary>
- <div><b>2</b>passing</div>
- <div><b>$225</b>potential</div>
- <div><b>5</b>rejected</div>
-</div>
-<table><thead><tr><th>Amount</th><th>Platform</th><th>Issue</th><th>Verdict</th><th></th></tr></thead>
-<tbody><tr class="ok">
-    <td>$150</td><td>algora</td>
-    <td>Add CSV export to reports API</td>
-    <td><span class=badge-pass>PASS</span></td>
-    <td><a href="https://github.com/acme/app/issues/101" target=_blank rel=noopener>open</a></td></tr><tr class="ok">
-    <td>$75</td><td>opire</td>
-    <td>Fix memory leak in websocket handler</td>
-    <td><span class=badge-pass>PASS</span></td>
-    <td><a href="https://github.com/acme/app/issues/102" target=_blank rel=noopener>open</a></td></tr><tr class="no">
-    <td>$0</td><td>algora</td>
-    <td>Too small payout</td>
-    <td><span class=badge-no>amount&lt;$25 (0)</span></td>
-    <td><a href="https://github.com/acme/app/issues/103" target=_blank rel=noopener>open</a></td></tr><tr class="no">
-    <td>$500</td><td>gitcoin</td>
-    <td>Fake board huge payout</td>
-    <td><span class=badge-no>fake board (0 merged/60d)</span></td>
-    <td><a href="https://github.com/fake/board/issues/9" target=_blank rel=noopener>open</a></td></tr><tr class="no">
-    <td>$120</td><td>issuehunt</td>
-    <td>Already assigned</td>
-    <td><span class=badge-no>assigned</span></td>
-    <td><a href="https://github.com/acme/app/issues/104" target=_blank rel=noopener>open</a></td></tr><tr class="no">
-    <td>$200</td><td>algora</td>
-    <td>Competing PR open</td>
-    <td><span class=badge-no>1 competing PR(s)</span></td>
-    <td><a href="https://github.com/acme/app/issues/105" target=_blank rel=noopener>open</a></td></tr><tr class="no">
-    <td>$100</td><td>opire</td>
-    <td>Stale repo</td>
-    <td><span class=badge-no>repo stale (200d), fake board (3 merged/60d)</span></td>
-    <td><a href="https://github.com/old/repo/issues/7" target=_blank rel=noopener>open</a></td></tr></tbody></table>
-</body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bounty Screener — screen GitHub bounties against 5 hard rules</title>
+<style>
+  :root{--bg:#0d1117;--fg:#c9d1d9;--muted:#8b949e;--pass:#3fb950;--rej:#f85149;--line:#30363d;--card:#161b22;--accent:#58a6ff}
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.55 -apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg);padding:0}
+  header{background:var(--card);border-bottom:1px solid var(--line);padding:20px 28px}
+  h1{font-size:20px;margin:0}h1 span{color:var(--accent)}
+  .sub{color:var(--muted);font-size:13px;margin-top:4px}
+  main{max-width:980px;margin:0 auto;padding:24px 28px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:18px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+  input,select{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:8px 10px;font-size:14px}
+  button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer;margin-top:6px}
+  button:hover{filter:brightness(1.1)}
+  table{width:100%;border-collapse:collapse;margin-top:8px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-size:13px}
+  th{color:var(--muted);font-size:11px;text-transform:uppercase}
+  .pass{color:var(--pass);font-weight:600}.rej{color:var(--rej);font-weight:600}
+  .pill{font-size:11px;padding:2px 8px;border-radius:999px;background:#21262d;color:var(--muted)}
+  .stats{display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 16px;min-width:110px}
+  .stat b{display:block;font-size:22px}.stat span{color:var(--muted);font-size:12px}
+  .reason{color:var(--muted);font-size:12px}
+  #rows tr:hover{background:#1c2128}
+</style>
+</head>
+<body>
+<header><h1>Bounty <span>Screener</span></h1>
+<div class="sub">Screen a GitHub bounty against 5 hard rules before you write a line of code. Runs entirely in your browser — nothing is uploaded.</div></header>
+<main>
+  <div class="card">
+    <div class="grid">
+      <div><label>Repo (owner/name)</label><input id="repo" placeholder="acme/app"></div>
+      <div><label>Issue #</label><input id="issue" placeholder="42"></div>
+      <div><label>Stated amount (USD)</label><input id="amount" type="number" placeholder="150"></div>
+      <div><label>Platform</label><select id="platform"><option value="">-- none --</option><option>algora</option><option>opire</option><option>gitcoin</option><option>issuehunt</option><option>funded-label</option></select></div>
+      <div><label>State</label><select id="state"><option value="open">open</option><option value="closed">closed</option></select></div>
+      <div><label>Assigned?</label><select id="assigned"><option value="">no</option><option value="yes">yes</option></select></div>
+      <div><label>Competing PRs</label><input id="competing" type="number" value="0"></div>
+      <div><label>Repo pushed (days ago)</label><input id="pushed" type="number" value="999"></div>
+      <div><label>Merged PRs (last 60d)</label><input id="merged" type="number" value="0"></div>
+    </div>
+    <button id="add">Screen &amp; add</button>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="card">
+    <table><thead><tr><th>Verdict</th><th>Amount</th><th>Repo</th><th>Issue</th><th>Reasons</th></tr></thead><tbody id="rows"></tbody></table>
+  </div>
+</main>
+<script>
+const items=[];
+const $=id=>document.getElementById(id);
+function screen(it){
+  const r=[];
+  if(!(it.amount>=25)) r.push('amount < $25');
+  if(!it.platform) r.push('no known payout platform');
+  if(it.state!=='open') r.push('not open');
+  if(it.assigned) r.push('already assigned');
+  if(it.competing>0) r.push(it.competing+' competing PR(s)');
+  if(it.pushed>30) r.push('repo stale > 30d');
+  if(it.merged===0) r.push('fake board (0 merged/60d)');
+  return r;
+}
+function render(){
+  const pass=items.filter(x=>x.verdict==='PASS').length;
+  const totalAmt=items.filter(x=>x.verdict==='PASS').reduce((a,x)=>a+x.amount,0);
+  $('stats').innerHTML=[['Screened',items.length],['PASS',pass],['Rejected',items.length-pass],['Pipeline $',totalAmt]].map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
+  $('rows').innerHTML=items.map(x=>`<tr><td class="${x.verdict==='PASS'?'pass':'rej'}">${x.verdict}</td><td>$${x.amount}</td><td>${x.repo}</td><td>#${x.issue}</td><td class="reason">${x.reasons.join('; ')||'—'}</td></tr>`).join('');
+}
+$('add').onclick=()=>{
+  const it={repo:$('repo').value||'(none)',issue:$('issue').value||'?',amount:Number($('amount').value)||0,
+    platform:$('platform').value,state:$('state').value,assigned:$('assigned').value==='yes',
+    competing:Number($('competing').value)||0,pushed:Number($('pushed').value)||999,merged:Number($('merged').value)||0};
+  it.reasons=screen(it); it.verdict=it.reasons.length?'REJECT':'PASS';
+  items.unshift(it); render();
+};
+</script>
+</body>
+</html>
