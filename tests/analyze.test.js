@@ -86,3 +86,18 @@ test('demo dataset yields exactly 2 passes with correct reject reasons', () => {
   assert.match(joined, /competing PR/);
   assert.match(joined, /stale/);
 });
+
+test('buildPack produces claim, prBody, plan and flags rejection', () => {
+  const { buildPack } = require('../src/pack');
+  const ok = buildPack({ title: 'x', url: 'https://github.com/acme/app/issues/42',
+    body: 'Bounty $150 via algora.io', state: 'open', assignee: null,
+    competingPRs: 0, pushedAtDaysAgo: 2, mergedPrs60d: 30 });
+  assert.equal(ok.pass, true);
+  assert.equal(ok.amount, 150);
+  assert.match(ok.claim, /work on this bounty/);
+  assert.match(ok.prBody, /Closes #42/);
+  assert.match(ok.plan, /Submission pack/);
+  const bad = buildPack({ url: 'https://github.com/x/y/issues/1', body: 'Bounty $5', state: 'open',
+    assignee: null, competingPRs: 0, pushedAtDaysAgo: 1, mergedPrs60d: 20 });
+  assert.equal(bad.pass, false);
+});
