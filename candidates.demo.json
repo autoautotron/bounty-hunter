@@ -1,0 +1,9 @@
+[
+  {"title":"Add CSV export to reports API","url":"https://github.com/acme/app/issues/101","body":"We need CSV export. Bounty: $150 via algora.io","labels":["💎 Bounty"],"state":"open","assignee":null,"competingPRs":0,"pushedAtDaysAgo":2,"mergedPrs60d":41},
+  {"title":"Fix memory leak in websocket handler","url":"https://github.com/acme/app/issues/102","body":"Reward $75 through opire.dev","labels":["opire"],"state":"open","assignee":null,"competingPRs":0,"pushedAtDaysAgo":5,"mergedPrs60d":22},
+  {"title":"Too small payout","url":"https://github.com/acme/app/issues/103","body":"Bounty: $5 via algora.io","labels":["bounty"],"state":"open","assignee":null,"competingPRs":0,"pushedAtDaysAgo":1,"mergedPrs60d":30},
+  {"title":"Fake board huge payout","url":"https://github.com/fake/board/issues/9","body":"Bounty $500 via gitcoin.co","labels":["bounty"],"state":"open","assignee":null,"competingPRs":0,"pushedAtDaysAgo":1,"mergedPrs60d":0},
+  {"title":"Already assigned","url":"https://github.com/acme/app/issues/104","body":"$120 issuehunt.io","labels":["bounty"],"state":"open","assignee":"someone","competingPRs":0,"pushedAtDaysAgo":3,"mergedPrs60d":18},
+  {"title":"Competing PR open","url":"https://github.com/acme/app/issues/105","body":"$200 via algora.io","labels":["💎 Bounty"],"state":"open","assignee":null,"competingPRs":1,"pushedAtDaysAgo":4,"mergedPrs60d":25},
+  {"title":"Stale repo","url":"https://github.com/old/repo/issues/7","body":"$100 via opire.dev","labels":["opire"],"state":"open","assignee":null,"competingPRs":0,"pushedAtDaysAgo":200,"mergedPrs60d":3}
+]

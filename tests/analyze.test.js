@@ -65,3 +65,24 @@ test('renderHTML contains passing and rejected rows', () => {
   assert.match(html, /fake board/);
   assert.match(html, /\$150/);
 });
+
+test('harvest module loads and exports functions', () => {
+  const h = require('../src/harvest');
+  assert.equal(typeof h.harvest, 'function');
+  assert.equal(typeof h.mergedLast60, 'function');
+});
+
+test('demo dataset yields exactly 2 passes with correct reject reasons', () => {
+  const { evaluate } = require('../src/report');
+  const rows = evaluate(require('../candidates.demo.json'));
+  const pass = rows.filter(r => r.pass);
+  assert.equal(pass.length, 2);
+  assert.deepEqual(pass.map(r => r.amount).sort((a, b) => a - b), [75, 150]);
+  const rej = rows.filter(r => !r.pass);
+  const joined = rej.map(r => r.reasons.join(' ')).join(' | ');
+  assert.match(joined, /amount<\$25/);
+  assert.match(joined, /fake board/);
+  assert.match(joined, /assigned/);
+  assert.match(joined, /competing PR/);
+  assert.match(joined, /stale/);
+});

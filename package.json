@@ -6,11 +6,13 @@
   "main": "src/analyze.js",
   "bin": {
     "bounty-hunter": "src/cli.js",
-    "bounty-dashboard": "src/report-cli.js"
+    "bounty-dashboard": "src/report-cli.js",
+    "bounty-run": "src/run.js"
   },
   "scripts": {
     "test": "node --test",
-    "report": "node src/report-cli.js"
+    "report": "node src/report-cli.js",
+    "hunt": "node src/run.js"
   },
   "license": "MIT"
 }

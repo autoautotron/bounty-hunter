@@ -2,3 +2,4 @@ node_modules/
 candidates.live.json
 *.log
 dashboard.html
+demo-dashboard.html
