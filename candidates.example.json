@@ -1,0 +1,8 @@
+[
+  {"title":"Add rate limiting to /api/upload","url":"https://github.com/acme/app/issues/12",
+   "body":"Bounty: $150 via algora.io","state":"open","assignee":null,"competingPRs":0,
+   "pushedAtDaysAgo":2,"mergedPrs60d":41},
+  {"title":"CLAUDE.md for Next.js","url":"https://github.com/fake/board/issues/2",
+   "body":"$75 opire","state":"open","assignee":null,"competingPRs":0,
+   "pushedAtDaysAgo":1,"mergedPrs60d":0}
+]

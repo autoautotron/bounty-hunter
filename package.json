@@ -1,0 +1,10 @@
+{
+  "name": "bounty-hunter",
+  "version": "1.0.0",
+  "description": "Screen GitHub/Algora bounties for real payouts before you invest time",
+  "type": "commonjs",
+  "main": "src/analyze.js",
+  "bin": { "bounty-hunter": "src/cli.js" },
+  "scripts": { "test": "node --test" },
+  "license": "MIT"
+}
